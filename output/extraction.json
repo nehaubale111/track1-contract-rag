@@ -1,0 +1,97 @@
+{
+  "contract_id": "CWZ-MSA-2026-0518",
+  "parties": {
+    "provider": {
+      "legal_name": "CloudWayZ Solutions LLP",
+      "address": "4th Floor, Tech Park One, Pune",
+      "signatory_name": "Siddhartha Patil",
+      "signatory_title": "Designated Partner"
+    },
+    "client": {
+      "legal_name": "Nordhaven Analytics Inc.",
+      "address": "200 Park Avenue, New York",
+      "signatory_name": "Aarav Mehta",
+      "signatory_title": "Chief Financial Officer (CFO)"
+    }
+  },
+  "effective_date": "2026-05-15",
+  "term_months": 24,
+  "fees": {
+    "headline_fee": 75000,
+    "total_payable": 82500,
+    "currency": "USD",
+    "reimbursement_cap": {
+      "amount": 500000,
+      "currency": "INR",
+      "period": "12 months"
+    }
+  },
+  "milestones": [
+    {
+      "milestone_id": "M1",
+      "deliverable": "Discovery",
+      "target_date": "2026-06-05",
+      "fee_percent_released": 20
+    },
+    {
+      "milestone_id": "M2",
+      "deliverable": "Landing Zone",
+      "target_date": "2026-06-05",
+      "fee_percent_released": 25
+    },
+    {
+      "milestone_id": "M3",
+      "deliverable": "Migration Wave 1",
+      "target_date": "2026-08-30",
+      "fee_percent_released": 30
+    },
+    {
+      "milestone_id": "M4",
+      "deliverable": "Managed Services Handover",
+      "target_date": "2026-10-15",
+      "fee_percent_released": 15
+    },
+    {
+      "milestone_id": "M5",
+      "deliverable": "Final Acceptance",
+      "target_date": null,
+      "fee_percent_released": 10
+    }
+  ],
+  "termination": {
+    "notice_days_general": 30,
+    "notice_days_managed_services": 60
+  },
+  "validation_notes": [
+    {
+      "field": "milestones",
+      "issue": "Milestones ['M1', 'M2'] share the identical target_date '2026-06-05'. Distinct sequential deliverables sharing one completion date is unusual and may indicate a date-format collision or drafting error in the source \u2014 verify against the document.",
+      "severity": "medium"
+    },
+    {
+      "field": "fees.total_payable",
+      "issue": "Could not reconcile total_payable (82500) with headline_fee (75000) using the surcharge percentage(s) [10.0] and flat add-on fee(s) [5000.0, 82500.0] mentioned in the source document. Possible candidate totals based on source figures: [87500.0, 165000.0]. The stated total_payable may be arithmetically inconsistent with the fee components described elsewhere in the contract \u2014 this is a common drafting error worth flagging to the contract owner rather than silently trusting either figure.",
+      "severity": "high"
+    },
+    {
+      "field": "fees.reimbursement_cap.currency",
+      "issue": "reimbursement_cap.currency ('INR') differs from the main fees.currency ('USD'). This may be correct (contracts sometimes denominate expense caps in a local currency) but should be verified against the source text rather than assumed.",
+      "severity": "medium"
+    },
+    {
+      "field": "parties.client.signatory_title",
+      "issue": "Source document contains multiple distinct titles associated with 'Aarav Mehta': ['Chief Financial Officer (CFO)', 'Chief Operating Officer (COO)']. Extracted value: 'Chief Financial Officer (CFO)'. Verify which title applies in which context (e.g. cover page vs. signature block).",
+      "severity": "high"
+    },
+    {
+      "field": "milestones[M3].fee_percent_released",
+      "issue": "Extracted fee_percent_released for M3 is 30%, but a payment-schedule table in the source associates M3 with an amount of ~12,375 (15.0% of total_payable) and/or a stated percentage of 15.0%. These figures conflict \u2014 different sections of the contract may disagree; the more specific schedule typically governs per standard contract precedence rules.",
+      "severity": "high"
+    },
+    {
+      "field": "milestones[M4].fee_percent_released",
+      "issue": "Extracted fee_percent_released for M4 is 15%, but a payment-schedule table in the source associates M4 with an amount of ~11,500 (13.94% of total_payable) and/or a stated percentage of 13.94%. These figures conflict \u2014 different sections of the contract may disagree; the more specific schedule typically governs per standard contract precedence rules.",
+      "severity": "high"
+    }
+  ]
+}

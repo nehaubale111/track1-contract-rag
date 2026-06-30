@@ -1,0 +1,6 @@
+pdfplumber
+anthropic
+google-genai
+sentence-transformers
+faiss-cpu
+jsonschema

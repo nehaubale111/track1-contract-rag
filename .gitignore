@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+*.env
+data/faiss_index/*
+!data/faiss_index/.gitkeep
+.DS_Store
+venv/
